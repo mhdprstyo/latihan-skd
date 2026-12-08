@@ -1,0 +1,74 @@
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600&display=swap");
+
+:root {
+  --latar: #eef0ff; --kartu: #ffffff; --teks: #22244a; --redup: #666a8f;
+  --garis: #d5d8f2; --utama: #4b45c6;
+  --hijau: #d4f7df; --merah: #ffe0e4; --kuning: #fff1b8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --latar: #15162b; --kartu: #20223f; --teks: #eceeff; --redup: #a6a9cc;
+    --garis: #383b66; --utama: #7a74f0;
+    --hijau: #174a2c; --merah: #5a1f2b; --kuning: #55480f;
+    color-scheme: dark;
+  }
+}
+
+body {
+  font-family: "Nunito Sans", sans-serif;
+  max-width: 640px; margin: 0 auto; padding: 24px 16px;
+  background: var(--latar); color: var(--teks); line-height: 1.6;
+}
+h1 { font-family: Fredoka, sans-serif; font-size: 34px; color: var(--utama); margin: 12px 0; }
+a { color: var(--utama); }
+
+/* Kartu kategori di beranda */
+.kartu {
+  display: block; padding: 20px; margin-top: 16px; border-radius: 18px;
+  text-decoration: none; color: white; background: #4b45c6;
+  transition: transform .15s;
+}
+.kartu:nth-of-type(2) { background: #b8325f; }
+.kartu:nth-of-type(3) { background: #0f766e; }
+.kartu:hover { transform: translateY(-3px); }
+.kartu strong { display: block; font: 600 28px Fredoka, sans-serif; }
+
+/* Tombol umum dan pilihan jawaban */
+button {
+  display: block; width: 100%; margin-top: 10px; padding: 12px 16px;
+  font: inherit; text-align: left; cursor: pointer;
+  background: var(--kartu); color: var(--teks);
+  border: 2px solid var(--garis); border-radius: 14px;
+}
+button:not(:disabled):hover { border-color: var(--utama); }
+button:disabled { cursor: default; }
+
+/* Daftar nomor berbentuk bulatan lembar jawaban */
+#daftar-nomor {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  max-height: 148px; overflow-y: auto; padding: 12px;
+  background: var(--kartu); border-radius: 18px;
+}
+#daftar-nomor button {
+  width: 38px; height: 38px; margin: 0; padding: 0; text-align: center;
+  border-radius: 50%; font: 500 15px Fredoka, sans-serif;
+}
+#daftar-nomor button.aktif { outline: 3px solid var(--utama); outline-offset: 1px; }
+
+/* Soal */
+#kategori {
+  display: inline-block; margin: 20px 0 8px; padding: 2px 12px;
+  background: var(--kuning); border-radius: 99px; font-size: 14px;
+}
+#pertanyaan {
+  margin: 0 0 8px; padding: 20px; background: var(--kartu);
+  border-left: 6px solid var(--utama); border-radius: 14px;
+  font-size: 18px; font-weight: 400;
+}
+
+/* Warna hasil */
+button.benar, #daftar-nomor button.benar { background: var(--hijau); border-color: #2f9e57; }
+button.salah, #daftar-nomor button.salah { background: var(--merah); border-color: #d6455d; }
+#hasil { font-weight: 600; color: var(--redup); }
+#lanjut { background: var(--utama); border-color: var(--utama); color: white; text-align: center; }
