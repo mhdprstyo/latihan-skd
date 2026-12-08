@@ -1,11 +1,14 @@
 let nomor = 0;
+const BATAS_DETIK = 60; // ubah jadi 5 kalau mau mencoba cepat
 
 const params = new URLSearchParams(window.location.search);
 const kelompok = params.get("kelompok");
 const daftarSoal = soal.filter(function (s) {
   return s.kelompok === kelompok;
 });
-const jawabanUser = []; // menyimpan jawaban tiap nomor
+const jawabanUser = [];
+const waktuMulai = []; // kapan tiap soal pertama kali dibuka
+let timer;
 
 const elDaftar = document.getElementById("daftar-nomor");
 const elKategori = document.getElementById("kategori");
@@ -13,6 +16,11 @@ const elPertanyaan = document.getElementById("pertanyaan");
 const elPilihan = document.getElementById("pilihan");
 const elHasil = document.getElementById("hasil");
 const elLanjut = document.getElementById("lanjut");
+
+// tempat timer dan petunjuk, dibuat di bawah pilihan jawaban
+const elBantuan = document.createElement("div");
+elBantuan.id = "bantuan";
+elPilihan.after(elBantuan);
 
 function tampilkanDaftarNomor() {
   elDaftar.innerHTML = "";
@@ -29,6 +37,40 @@ function tampilkanDaftarNomor() {
     };
     elDaftar.appendChild(tombol);
   });
+}
+
+function hentikanTimer() {
+  clearInterval(timer);
+  elBantuan.innerHTML = "";
+}
+
+function mulaiTimer() {
+  hentikanTimer();
+  if (jawabanUser[nomor] !== undefined) return; // sudah dijawab
+  if (!waktuMulai[nomor]) waktuMulai[nomor] = Date.now();
+
+  function hitung() {
+    const sisa = BATAS_DETIK - Math.floor((Date.now() - waktuMulai[nomor]) / 1000);
+    if (sisa > 0) {
+      elBantuan.textContent = "⏳ Petunjuk tersedia dalam " + sisa + " detik";
+      return;
+    }
+    clearInterval(timer);
+    tampilkanTombolPetunjuk();
+  }
+  timer = setInterval(hitung, 1000);
+  hitung();
+}
+
+function tampilkanTombolPetunjuk() {
+  const tombol = document.createElement("button");
+  tombol.className = "tombol-petunjuk";
+  tombol.textContent = "💡 Lihat petunjuk";
+  tombol.onclick = function () {
+    elBantuan.textContent = "💡 " + ambilPetunjuk(daftarSoal[nomor]);
+  };
+  elBantuan.innerHTML = "";
+  elBantuan.appendChild(tombol);
 }
 
 function tampilkanSoal() {
@@ -50,10 +92,12 @@ function tampilkanSoal() {
 
   if (jawabanUser[nomor] !== undefined) tampilkanHasil();
   tampilkanDaftarNomor();
+  mulaiTimer();
 }
 
 function jawab(i) {
   jawabanUser[nomor] = i;
+  hentikanTimer();
   tampilkanHasil();
   tampilkanDaftarNomor();
 }
@@ -73,6 +117,7 @@ elLanjut.onclick = function () {
   if (nomor < daftarSoal.length) {
     tampilkanSoal();
   } else {
+    hentikanTimer();
     elKategori.textContent = "";
     elPertanyaan.textContent = "Selesai!";
     elPilihan.innerHTML = "";
