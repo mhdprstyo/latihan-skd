@@ -7,14 +7,28 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a href="index.html">← Kembali ke beranda</a>
-    <h1>Latihan SKD</h1>
-    <div id="daftar-nomor"></div>
-    <p id="kategori"></p>
-    <h2 id="pertanyaan"></h2>
-    <div id="pilihan"></div>
-    <p id="hasil"></p>
-    <button id="lanjut">Soal Berikutnya</button>
+  <body class="halaman-kuis">
+    <header class="bar">
+      <a class="kembali" href="index.html">← Beranda</a>
+      <span class="merek">Latihan SKD</span>
+    </header>
+
+    <div class="kuis-grid">
+      <section class="utama">
+        <p id="kategori"></p>
+        <h2 id="pertanyaan"></h2>
+        <div id="pilihan"></div>
+        <p id="hasil"></p>
+        <button id="lanjut">Soal Berikutnya</button>
+      </section>
+
+      <aside class="samping">
+        <div class="panel">
+          <div class="panel-judul">Daftar soal</div>
+          <div id="daftar-nomor"></div>
+        </div>
+      </aside>
+    </div>
 
     <script src="soal.js"></script>
     <script src="petunjuk.js"></script>

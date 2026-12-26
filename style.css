@@ -89,13 +89,128 @@ button.salah, #daftar-nomor button.salah { background: var(--merah); border-colo
 #bantuan .tombol-petunjuk { margin: 0; text-align: center; background: var(--kuning); color: var(--teks); }
 
 /* Layar lebar: soal di kiri, daftar nomor di kanan */
-@media (min-width: 900px) {
-  body:has(#daftar-nomor) {
-    max-width: 1100px; display: grid; column-gap: 28px; align-content: start;
-    grid-template-columns: minmax(0, 1fr) 300px;
-    grid-template-rows: repeat(8, auto) 1fr;
-  }
-  body:has(#daftar-nomor) > * { grid-column: 1; }
-  body:has(#daftar-nomor) > #daftar-nomor { grid-column: 2; grid-row: 3 / 10; align-self: start; position: sticky; top: 20px; max-height: 70vh; margin-top: 18px; }
-}
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+#ringkasan { margin-top: 18px; }
+.skor-besar {
+  font-size: 64px; font-weight: 800; line-height: 1; letter-spacing: -2px; width: fit-content;
+  color: transparent; background: linear-gradient(100deg, var(--utama), var(--kedua));
+  -webkit-background-clip: text; background-clip: text;
+}
+.skor-besar small { font-size: 24px; letter-spacing: 0; color: var(--redup); -webkit-text-fill-color: var(--redup); }
+.skor-info { margin: 4px 0 16px; font-weight: 600; color: var(--redup); }
+.statistik { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.statistik div { padding: 14px; background: var(--kartu); border: 1px solid var(--garis); border-radius: 16px; font-size: 13px; color: var(--redup); }
+.statistik b { display: block; font-size: 22px; color: var(--teks); }
+.tombol-ulang { text-align: center; font-weight: 800; background: var(--kuning); }
+
+/* === Banner Beranda === */
+.hero {
+  position: relative; overflow: hidden;
+  padding: clamp(24px, 6vw, 48px); border-radius: 28px; color: #fff;
+  background: 
+    radial-gradient(420px 300px at 85% 10%, rgba(240, 106, 214, .55), transparent),
+    radial-gradient(500px 320px at 0% 100%, rgba(81, 70, 229, .8) transparent),
+    #15123f;
+  box-shadow: var(--bayang);
+}
+.hero::before{
+  content: ""; position: absolute; inset: 0;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .07) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: linear-gradient(to bottom, #000, transparent 90%);
+}
+.hero > * {position: relative;}
+
+.hero h1{
+  max-width: 14ch; margin: 16px 0 12px; line-height: 1.05;
+  font-size: clamp(34px, 7vw, 54px); letter-spacing: -2px;
+  color: #fff; background: none; -webkit-background-clip: border-box; background-clip: border-box;
+}
+.hero p {margin: 0 0 20px; color: rgba(255, 255, 255, .82);}
+
+.lencana{
+  display: inline-block; padding: 5px 14px; border-radius: 99px;
+  background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .25);
+  font-size: 13px; font-weight: 600;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chips span { padding: 8px 16px; border-radius: 99px; background: rgba(255, 255, 255, .12); font-size: 14px; font-weight: 600;}
+.judul-bagian { margin: 32px 0 0; font-size: 24px; }
+
+/* ===== Halaman kuis ===== */
+body.halaman-kuis { max-width: none; padding: 0; }
+
+/* Bar atas yang menempel */
+.bar {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px max(18px, calc((100% - 1100px) / 2));
+  backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--latar) 80%, transparent);
+  border-bottom: 1px solid var(--garis);
+}
+.bar .kembali {
+  display: inline-block; padding: 8px 18px; border-radius: 99px;
+  background: var(--kartu); border: 1px solid var(--garis); box-shadow: none;
+  color: var(--teks); text-decoration: none; font-size: 14px; font-weight: 600;
+  transition: transform .15s, border-color .15s;
+}
+.bar .kembali:hover { border-color: var(--utama); transform: translateX(-3px); }
+.merek {
+  font-size: 20px; font-weight: 800; letter-spacing: -.5px; color: transparent;
+  background: linear-gradient(100deg, var(--utama), var(--kedua));
+  -webkit-background-clip: text; background-clip: text;
+}
+
+/* Dua kolom di laptop */
+.kuis-grid { display: grid; gap: 22px; max-width: 1100px; margin: 0 auto; padding: 22px 18px 48px; }
+@media (min-width: 900px) {
+  .kuis-grid { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; }
+  .samping { position: sticky; top: 76px; }
+}
+
+/* Kartu soal dan pilihan jawaban */
+#pertanyaan { padding: 28px; font-size: 20px; line-height: 1.5; border-top: 5px solid var(--utama); }
+#pilihan button { display: flex; align-items: flex-start; gap: 14px; padding: 14px 16px; border-radius: 18px; box-shadow: none; }
+#pilihan button:not(:disabled):hover { transform: translateX(4px); box-shadow: var(--bayang); }
+
+/* Panel samping */
+.panel { padding: 16px; background: var(--kartu); border: 1px solid var(--garis); border-radius: 22px; box-shadow: var(--bayang); }
+.panel-judul { margin-bottom: 10px; font-size: 14px; font-weight: 600; color: var(--redup); }
+.panel #daftar-nomor { padding: 2px; max-height: 320px; background: none; border: 0; border-radius: 0; box-shadow: none; }
+
+/* ===== Latar bergerak ===== */
+body::before, body::after, html::before {
+  content: ""; position: fixed; z-index: -1; pointer-events: none;
+  border-radius: 50%; filter: blur(50px); opacity: .6;
+}
+body::before {
+  width: 50vmax; height: 50vmax; top: -12vmax; left: -10vmax;
+  background: radial-gradient(circle, var(--utama), transparent 68%);
+  animation: melayang-1 12s ease-in-out infinite alternate;
+}
+body::after {
+  width: 55vmax; height: 55vmax; bottom: -18vmax; right: -14vmax;
+  background: radial-gradient(circle, var(--kedua), transparent 68%);
+  animation: melayang-2 15s ease-in-out infinite alternate;
+}
+html::before {
+  width: 32vmax; height: 32vmax; top: 35%; left: 42%;
+  background: radial-gradient(circle, var(--aksen, #f59e0b), transparent 68%);
+  opacity: .4;
+  animation: melayang-3 18s ease-in-out infinite alternate;
+}
+@keyframes melayang-1 { to { transform: translate(32vmax, 24vmax) scale(1.25); } }
+@keyframes melayang-2 { to { transform: translate(-30vmax, -22vmax) scale(1.2); } }
+@keyframes melayang-3 { to { transform: translate(-26vmax, 16vmax) scale(.8); } }
+
+@media (prefers-color-scheme: dark) {
+  body::before, body::after { opacity: .5; }
+  html::before { opacity: .3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after, html::before { animation: none; }
+}
